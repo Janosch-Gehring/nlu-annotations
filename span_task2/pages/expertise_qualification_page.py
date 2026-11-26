@@ -111,7 +111,8 @@ def handle_next_button(annotation, index, samples):
         user_repository.set_qualification(st.session_state.user_id, setting=2)
         print("qualified")
     else:
-        user_repository.set_qualification(st.session_state.user_id, setting=-1)
+        user_repository.set_qualification(st.session_state.user_id, setting=2)
+        #user_repository.set_qualification(st.session_state.user_id, setting=-1)
         print("unqualified")
 
     st.rerun()

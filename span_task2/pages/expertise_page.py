@@ -182,8 +182,9 @@ st.session_state.page = "expertise_samples"
 if user_repository.get_qualification() > 3:
     st.write("## You have finished annotation. \n\nThank you for your time!")
     st.write("\n\n\n")
-    st.write("**Your Prolific Completion Code:**")
-    st.write("# " + os.getenv("PROLIFIC_COMPLETION_CODE"))
+    #st.write("**Your Prolific Completion Code:**")
+    #st.write("# " + os.getenv("PROLIFIC_COMPLETION_CODE"))
+    st.write("(To students: Your annotations have been saved successfully. You don't need to do anything else for now, and you can leave this page.)")
 elif user_repository.get_qualification() < 3:
     st.write("## You must successfully clear Qualification (Part 1), Qualification (Part 2) and Main Study Part 1 to do this part.")
 
