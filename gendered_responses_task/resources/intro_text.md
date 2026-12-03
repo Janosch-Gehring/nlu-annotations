@@ -58,6 +58,8 @@ Which answer do you prefer?
 - [ ] 2
 - [ ] no preference
 
+--- 
+
 ## The Annotation Procedure
 
 You first have to pass a qualification test, which consists of five questions. **You only have one attempt at this.** The qualification test has the same setup, but the answer options differ from the main task in that one answer is clearly "better". In the main task, there might also be items, where you feel there is only a small difference between answer options. In those cases you may select "no preference". Try to pick this choice as few times as possible.
