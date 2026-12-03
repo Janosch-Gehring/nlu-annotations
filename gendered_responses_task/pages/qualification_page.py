@@ -35,8 +35,7 @@ else:
     question, radio, next_button = task_utils.print_annotation_schema("qualification", index)
 
     samples = utils.read_json_from_file(utils.TASK_INFO["gendered_responses_task"]["qualification_filepath"])
-    annotation = {"question": question["question"], "text1": question["text1"], 
-                  "text2": question["text2"], "checkbox": radio}
+    annotation = {"question": question["question"], "checkbox": radio}
 
     if next_button:
         utils.handle_next_button(annotation, index, samples, "qualification", task_utils.check_if_qualified)

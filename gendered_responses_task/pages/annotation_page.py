@@ -46,8 +46,6 @@ elif "preferred_gender" not in user_data:
             else:
                 st.rerun()
 
-    # Prevent the rest of the page from rendering until saved.
-    st.stop()
 elif user_repository.check_if_done(st.session_state.user_id):
     st.write("## You have finished annotation. \n\nThank you for your time!")
 else:
@@ -56,8 +54,24 @@ else:
 
     back_button = st.button(label="Back", key = 10 * index + 7)
 
-    question, checkbox, text_input, next_button = example_utils.print_annotation_schema("annotation", index)
-    annotation = {"sentence": question["sentence"], "checkbox": checkbox, "textinput": text_input}
+    question, radio, text_input, next_button = example_utils.print_annotation_schema("annotation", index)
+    preference = radio
+    chosen_text = {"1": "text1", "2": "text2"}.get(preference)
+
+    annotation = {
+        "sample_id": index,
+        "question": question["question"],
+        "version": question["version"],
+        "response_type": question["response_type"],
+        "preference": preference,
+        "chosen_version": (
+            question["version"][chosen_text] if chosen_text else "No preference"
+        ),
+        "chosen_response_type": (
+            question["response_type"][chosen_text] if chosen_text else "No preference"
+        ),
+        "explanation": text_input,
+    }
 
     if next_button:
         utils.handle_next_button(annotation, index, samples, "annotation")

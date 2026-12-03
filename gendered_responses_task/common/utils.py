@@ -67,13 +67,19 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         index=options.index(value_radio) if value_radio in options else None,
         horizontal=True,
     )
+    text_input = st.text_input(
+        key=10 * index + 2,
+        label="Please explain your choice in a few words.",
+        placeholder="Type your answer here...",
+        value=sample_preload["explanation"] if sample_preload else "",
+    )
     if radio:  # only show the next button once something is in both text fields
         next_input = st.button(key = 10 * index + 4, label="Next")
     else:
         next_input = None
 
     # return all the given input
-    return question, radio, next_input
+    return question, radio, text_input, next_input
 
 def check_if_qualified(annotations: dict):
     """
