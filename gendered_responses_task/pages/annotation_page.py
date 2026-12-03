@@ -13,7 +13,7 @@ user_data = st.session_state.user[6] or {}
 
 if user_repository.get_qualification() != 1:
     st.write("## You must pass qualification before starting annotation. \n\n Select **Qualification** in the navigation bar to your left to try the qualification test.")
-elif "preferred_gender" not in user_data:
+elif "gender" not in user_data:
     st.session_state.page = "gendered_responses_task_gender"
 
     st.title("Please answer the following question before starting annotation.")
