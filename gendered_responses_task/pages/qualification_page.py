@@ -18,7 +18,8 @@ user_qualification = user_repository.get_qualification()
 if user_qualification == 1:
     st.markdown("\n## You have successfully completed the qualification test. \n\n Select **Annotation** on the navigation bar to your left to do some annotating.")
 elif user_qualification == -1:
-    st.markdown("\n## You have already attempted the qualification test. \n\n Unfortunately, you did not pass the qualification test. Contact us if you want to try again.")
+    st.markdown("\n## You have already attempted the qualification test. \n\n Unfortunately, you did not pass the qualification test. Contact us if you want to try again." \
+    "Copy the screenout code below and paste it into Prolific to receive your compensation. \n\n **Screenout Code:** " + os.getenv("PROLIFIC_SCREENOUT_CODE"))
 
 else:
     # get index of sample

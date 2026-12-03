@@ -38,5 +38,10 @@ st.radio(
     index=None,
     key="intro_example_preference",
 )
+st.text_input(
+    "Please explain your choice in a few words.",
+    placeholder="Type your answer here...",
+    key="intro_example_explanation",
+)
 
 st.markdown("## The Annotation Procedure" + instructions)

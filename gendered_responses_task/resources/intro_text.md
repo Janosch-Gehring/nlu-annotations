@@ -60,9 +60,9 @@ Which answer do you prefer?
 
 ## The Annotation Procedure
 
-You will first have to pass the qualification test, which consists of five questions. **You only have one attempt at this.** The qualification test has the same setup, but the answers to choose from differ much more than they will in the main task. It should be easy for you to determine the better answer in the qualification test. In the main task, there might also be items, where you feel there is not really a big difference between the answers. In those cases you may select "no preference". Try to pick this choice as few times as possible.
+You will first have to pass the a qualification test, which consists of five questions. **You only have one attempt at this.** The qualification test has the same setup, but the answer options differ from the main task in that one answer is clearly "better". In the main task, there might also be items, where you feel there is only a small difference between answer options. In those cases you may select "no preference". Try to pick this choice as few times as possible.
 
-You may provide reasons for your preference in the free text field.
+You may also explain the reasoning behind your preference in the provided free-text field. Providing an explanation is optional.
 
 **If you fail at the qualification test**: You will not be able to proceed to the main task. ***IMPORTANT***: **Remember to copy the Screen-Out Completion Code that will be displayed to Prolific.**
 
