@@ -30,7 +30,7 @@ def log_in(user_id: str, task=None, as_admin=False) -> None:
     if not user:
         #prolific_id = st.text_input("This appears to be your first time on this website. Before you continue, please tell us your Prolific ID!", max_chars=200)
         st.write(intro_text)
-        prolific_id = st.text_input("Please enter your prolific id.", max_chars=200)
+        prolific_id = st.text_input("Please enter your Prolific ID.", max_chars=200)
         consent_checkbox = st.checkbox("I have read the information above, understand what data will be collected, and voluntarily consent to participate.")
 
         if prolific_id and consent_checkbox:
