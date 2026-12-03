@@ -30,7 +30,7 @@ elif "preferred_gender" not in user_data:
             "Which gender do you identify with?",
             ["Please select…", *gender_options],
         )
-        submitted = st.form_submit_button("Save and continue")
+        submitted = st.button("continue")
 
     if submitted:
         if selection == "Please select…":
