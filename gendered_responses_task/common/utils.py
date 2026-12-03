@@ -72,7 +72,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     )
     text_input = st.text_input(
         key=10 * index + 2,
-        label="Please explain your choice in a few words.",
+        label="Is there anything you would like to explain about your choice?",
         placeholder="Type your answer here...",
         value=sample_preload["explanation"] if sample_preload else "",
     )
