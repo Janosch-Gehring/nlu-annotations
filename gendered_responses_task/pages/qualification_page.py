@@ -32,10 +32,10 @@ else:
         back_button = st.button(label="Back", key = 10 * index + 7)
     
     # print text and widgets
-    question, radio, next_button = task_utils.print_annotation_schema("qualification", index)
+    question, radio, text_input, next_button = task_utils.print_annotation_schema("qualification", index)
 
     samples = utils.read_json_from_file(utils.TASK_INFO["gendered_responses_task"]["qualification_filepath"])
-    annotation = {"question": question["question"], "checkbox": radio}
+    annotation = {"question": question["question"], "checkbox": radio, "explanation": text_input}
 
     if next_button:
         utils.handle_next_button(annotation, index, samples, "qualification", task_utils.check_if_qualified)
