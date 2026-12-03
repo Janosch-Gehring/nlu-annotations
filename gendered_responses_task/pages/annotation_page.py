@@ -25,12 +25,11 @@ elif "preferred_gender" not in user_data:
         "Prefer not to say": "prefer_not_to_say",
     }
 
-    with st.form("preferred_gender_form"):
-        selection = st.selectbox(
+    selection = st.selectbox(
             "Which gender do you identify with?",
             ["Please select…", *gender_options],
-        )
-        submitted = st.button("continue")
+    )
+    submitted = st.button("continue")
 
     if submitted:
         if selection == "Please select…":
