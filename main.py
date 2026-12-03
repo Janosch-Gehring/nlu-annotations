@@ -45,8 +45,8 @@ gendered_responses_start_page = st.Page(
     "gendered_responses_task/pages/introduction_page.py", title="Introduction", icon="📜", url_path="gendered_responses_task_introduction"
 )
 
-gendered_responses_demographics_page = st.Page(
-    "gendered_responses_task/pages/demographics_page.py", title="Demographics", icon="📊"
+gendered_responses_qualification_page = st.Page(
+    "gendered_responses_task/pages/qualification_page.py", title="Qualification", icon="🔑"
 )
 
 gendered_responses_annotation_page = st.Page(
@@ -66,7 +66,7 @@ elif st.session_state.user_id:
         "Home": [main_page]
     }
     if utils.authenticate_id("gendered_responses_task", st.session_state.user_id):
-        available_pages["Gendered Responses Task"] = [gendered_responses_start_page, gendered_responses_demographics_page, gendered_responses_annotation_page]
+        available_pages["Gendered Responses Task"] = [gendered_responses_start_page, gendered_responses_qualification_page, gendered_responses_annotation_page]
 
     available_pages["Other"] = [logout_page]
 

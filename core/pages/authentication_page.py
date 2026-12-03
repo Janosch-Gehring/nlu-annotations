@@ -8,6 +8,9 @@ from core.scripts import user_repository, database_repository
 
 st.session_state.page = "authentication_page"
 
+with open("gendered_responses_task/resources/data_collection.md", "r") as f:
+    intro_text = f.read()
+
 if st.session_state.conn.closed:
     # upon logout, connection will be closed until revisiting the authentication page
     st.session_state.conn = database_repository.db_connection()
@@ -26,9 +29,9 @@ def log_in(user_id: str, task=None, as_admin=False) -> None:
     user = user_repository.get_user(target_id)
     if not user:
         #prolific_id = st.text_input("This appears to be your first time on this website. Before you continue, please tell us your Prolific ID!", max_chars=200)
-        prolific_id = st.text_input("Please input your name.", max_chars=200)
-
-        consent_checkbox = st.checkbox("I consent to my annotations being compiled into datasets for open-source research. All annotations will be anonymized.")
+        st.write(intro_text)
+        prolific_id = st.text_input("Please enter your prolific id.", max_chars=200)
+        consent_checkbox = st.checkbox("I have read the information above, understand what data will be collected, and voluntarily consent to participate.")
 
         if prolific_id and consent_checkbox:
             user_repository.create_user(target_id, task=task, data={"prolific_id": "test " + prolific_id, "log": []})
@@ -61,21 +64,12 @@ def authenticate_user(user_id: str) -> str:
             return task
 
 st.markdown("""\n
-# Welcome to the annotation demo
+# Welcome to this annotation study.
 
-We usually use this website for crowdsourcing data from online platforms (like Prolific).
+In this study, you will be asked to indicate your preference between two different answers to a question. 
 
-Users enter their ID, do a qualification test, do the study, and then receive a completion code which they can use for receiving compensation.
-
-If a user fails the qualification test, they cannot continue and receive partial compensation. (We disabled that behavior for this exercise.)
-
-Some side notes:
-
-* When it asks for your Prolific ID, you can enter your name instead. 
-
-* If you stay idle for a prolonged period of time, you may get logged out automatically. Progress is saved periodically, so getting logged out is no big deal.
-
-* It will take approximately 45 minutes.
+The study consists of a short qualification test, followed by the main annotation task, in which you will choose between answers for 36 questions.
+Participation will take about 45 minutes. You will be compensated for your time.
 
 Now please enter the ID assigned to you. The task will be explained on the following pages.
 

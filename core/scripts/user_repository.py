@@ -50,6 +50,33 @@ def create_user(user_id: str, task: str = "ambiguity_task", data: dict = {}):
     conn.commit()  # Commit changes to the database
     # conn.close()
 
+def save_preferred_gender(user_id: str, preferred_gender: str):
+    conn = st.session_state.conn
+
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                UPDATE user_data
+                SET data = COALESCE(data, '{}'::jsonb) || %s::jsonb
+                WHERE user_id = %s
+                RETURNING data
+                """,
+                (json.dumps({"gender": preferred_gender}), user_id),
+            )
+            row = cursor.fetchone()
+
+            if row is None:
+                raise ValueError("User not found.")
+
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+
+    # Keep the current session consistent with the database.
+    st.session_state.user[6] = row[0]
+
 def add_log(user_id: str, text: str):
     """
     Add the entry to the log of the given user id. The current time is also appended to the log.

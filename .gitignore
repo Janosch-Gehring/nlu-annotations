@@ -7,3 +7,4 @@ ambiguity_database.json
 *output.txt
 *output.jsonl
 core/scripts/__pycache__/
+.user_codes.txt

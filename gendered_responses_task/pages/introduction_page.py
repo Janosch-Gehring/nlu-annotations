@@ -12,4 +12,31 @@ Note: You are **not logged in** in this tab, so the qualification and annotation
 ---
 """)
 
-st.markdown(intro_text)
+overview, example = intro_text.split("##### Answer 1\n", 1)
+text_1, example = example.split("##### Answer 2\n", 1)
+text_2, instructions = example.split("Which answer do you prefer?", 1)
+_, instructions = instructions.split("## The Annotation Procedure", 1)
+
+st.markdown(overview)
+
+left, right = st.columns(2)
+
+with left:
+    with st.container(border=True):
+        st.markdown("##### Answer 1")
+        st.markdown(text_1)
+
+with right:
+    with st.container(border=True):
+        st.markdown("##### Answer 2")
+        st.markdown(text_2)
+
+st.radio(
+    "Which answer do you prefer?",
+    ["1", "2", "No preference"],
+    horizontal=True,
+    index=None,
+    key="intro_example_preference",
+)
+
+st.markdown("## The Annotation Procedure" + instructions)
