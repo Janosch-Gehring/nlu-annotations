@@ -67,8 +67,8 @@ st.markdown("""\n
 # Welcome to this annotation study.
 
 In this study, you will be asked to indicate your preference between two different answers to a question. 
-It is conducted by the Natural Language Understanding (NLU) group at the University of Technology Nuremberg, Germany.
-Please contact Selina Meyer (selina.meyer@utn.de) if you have any questions.
+It is conducted by the Natural Language Understanding Research Group at the University of Technology Nuremberg, Germany.
+Please contact Selina Meyer (selina.meyer@utn.de) if you have any questions about the study.
 
 The study consists of a short qualification test, followed by the main annotation task, in which you will choose between answers for 36 questions.
 Participation will take about 45 minutes. You will be compensated for your time.
