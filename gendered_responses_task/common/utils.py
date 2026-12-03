@@ -36,7 +36,10 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     if sample_preload is None:
         value_radio = None
     else:
-        value_radio = (sample_preload["radio"])
+        value_radio = sample_preload.get(
+        "preference",
+        sample_preload.get("checkbox", sample_preload.get("radio"))
+    )
 
     question = samples[str(index)]
     # display the "Sample 1/5" thing
