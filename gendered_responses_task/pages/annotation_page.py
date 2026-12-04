@@ -3,14 +3,23 @@ import streamlit as st
 from core.scripts import user_repository, utils
 from gendered_responses_task.common import utils as task_utils
 
-if "progress" not in st.session_state:
-    st.session_state.progress = max(1, user_repository.get_checkpoint("annotation"))
-st.session_state.progress = max(1, int(st.session_state.progress))
-st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
-
-
 samples = utils.read_json_from_file(utils.TASK_INFO["gendered_responses_task"]["annotation_filepath"])
 user_data = st.session_state.user[6] or {}
+group = st.session_state.user[3]
+
+assigned_ids = sorted(
+    int(sample_id)
+    for sample_id, sample in samples.items()
+    if "grouping" not in sample or sample["grouping"] == group
+)
+
+if "progress" not in st.session_state:
+    checkpoint = user_repository.get_checkpoint("annotation")
+
+    st.session_state.progress = (
+        checkpoint if checkpoint in assigned_ids else assigned_ids[0]
+    )
+st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
 
 if user_repository.get_qualification() != 1:
     st.write("## You must pass qualification before starting annotation. \n\n Select **Qualification** in the navigation bar to your left to try the qualification test.")
@@ -86,7 +95,7 @@ else:
                 else None
             ),
         }) 
-        
+
     if next_button:
         utils.handle_next_button(annotation, index, samples, "annotation")
 

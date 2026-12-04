@@ -1,6 +1,7 @@
 import json
 import random
 import string
+import os
 import streamlit as st
 
 from core.scripts import user_repository, database_repository
@@ -20,6 +21,7 @@ TASK_INFO = {
         "annotation_filepath": "gendered_responses_task/resources/samples.json",
         "qualification_filepath": "gendered_responses_task/resources/qualification_samples.json",
         "number_of_annotator_groups": 22,
+        "group_assignment": "post-qualification"
     }
 }
 
@@ -145,7 +147,7 @@ def finish_annotation():
         user_repository.mark_as_done(st.session_state.user_id)
         user_repository.set_qualification(st.session_state.user_id, user_repository.get_qualification() + 1)
     st.rerun()
-    st.write("Thank you for submitting your annotations.")
+    st.write("Thank you for submitting your annotations. Copy the code below and paste it into Prolific to receive your compensation. \n\n **Completion Code:** " + os.getenv("PROLIFIC_COMPLETION_CODE"))
 
 
 def finish_qualification(qualification_function: str):

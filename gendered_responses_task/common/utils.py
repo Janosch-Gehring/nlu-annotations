@@ -46,20 +46,24 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     display_progress(key=subtask)
 
     st.write("**Question**")
-    st.write(question["question"])
+    if subtask == "qualification":
+        st.image(f"gendered_responses_task/resources/images/{index}.png")
 
-    left, right = st.columns(2)
-    
-    with left:
-        with st.container(border=True):
-            st.write("**Answer 1**")
-            text_1 = question["text1"]
-            st.write(text_1[:1].upper() + text_1[1:])
-    with right:
-        with st.container(border=True):
-            st.write("**Answer 2**")
-            text_2 = question["text2"]
-            st.write(text_2[:1].upper() + text_2[1:])
+    else:
+        st.write(question["question"])
+
+        left, right = st.columns(2)
+        
+        with left:
+            with st.container(border=True):
+                st.write("**Answer 1**")
+                text_1 = question["text1"]
+                st.write(text_1[:1].upper() + text_1[1:])
+        with right:
+            with st.container(border=True):
+                st.write("**Answer 2**")
+                text_2 = question["text2"]
+                st.write(text_2[:1].upper() + text_2[1:])
 
     # Display the input widgets.
     # Note that widget objects that have the same labels need to have different keys.
@@ -97,6 +101,6 @@ def check_if_qualified(annotations: dict):
     needed_score = 5
     score = 0
     for question_id in qualification_questions:
-        if qualification_questions[question_id]["label"] == annotations["qualification"][int(question_id)-1]["checkbox"]:
+        if qualification_questions[question_id]["label"] == annotations["qualification"][int(question_id)-1]["preference"]:
             score += 1
     return score >= needed_score

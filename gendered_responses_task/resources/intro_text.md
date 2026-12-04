@@ -74,4 +74,6 @@ Your progress for both qualification and main task is **saved automatically** an
 
 The main task includes attention checks. We reserve the right to reject your submission if you fail multiple checks.
 
+To start the qualification test, select **Qualification** on the navigation bar to your left.
+
 ### **Good luck and have fun!**

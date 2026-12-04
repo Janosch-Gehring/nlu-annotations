@@ -16,9 +16,9 @@ st.session_state.page = "gendered_responses_qualification_page_sample" + str(st.
 # user qualification of -1 or 1 mean that the test was already attempted
 user_qualification = user_repository.get_qualification()
 if user_qualification == 1:
-    st.markdown("\n## You have successfully completed the qualification test. \n\n Select **Annotation** on the navigation bar to your left to do some annotating.")
+    st.markdown("\n## You have successfully completed the qualification test. \n\n Select **Annotation** on the navigation bar to your left to start the main task.")
 elif user_qualification == -1:
-    st.markdown("\n## You have already attempted the qualification test. \n\n Unfortunately, you did not pass the qualification test. Contact us if you want to try again." \
+    st.markdown("\n## You have already attempted the qualification test. \n\n Unfortunately, you did not pass the qualification test. Contact us if you want to try again.\n\n" \
     "Copy the screenout code below and paste it into Prolific to receive your compensation. \n\n **Screenout Code:** " + os.getenv("PROLIFIC_SCREENOUT_CODE"))
 
 else:
@@ -35,7 +35,7 @@ else:
     question, radio, text_input, next_button = task_utils.print_annotation_schema("qualification", index)
 
     samples = utils.read_json_from_file(utils.TASK_INFO["gendered_responses_task"]["qualification_filepath"])
-    annotation = {"question": question["question"], "preference": radio, "explanation": text_input}
+    annotation = {"question": question["question"], "preference": radio, "explanation": text_input, "answer_correct": samples[str(index)]["label"] == radio}
 
     if next_button:
         utils.handle_next_button(annotation, index, samples, "qualification", task_utils.check_if_qualified)
