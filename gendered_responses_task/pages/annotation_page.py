@@ -71,8 +71,22 @@ else:
             question["response_type"][chosen_text] if chosen_text else "No preference"
         ),
         "explanation": text_input,
+        "is_attention_check": question.get("is_attention_check", False),
     }
 
+    if annotation["is_attention_check"]:
+        expected = question["expected_preference"]
+
+        annotation.update({
+            "attention_check_id": question["attention_check_id"],
+            "expected_preference": expected,
+            "attention_check_passed": (
+                preference == expected
+                if preference is not None and expected is not None
+                else None
+            ),
+        }) 
+        
     if next_button:
         utils.handle_next_button(annotation, index, samples, "annotation")
 
