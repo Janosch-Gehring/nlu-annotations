@@ -34,7 +34,7 @@ def log_in(user_id: str, task=None, as_admin=False) -> None:
         consent_checkbox = st.checkbox("I have read the information above, understand what data will be collected, and voluntarily consent to participate.")
 
         if prolific_id and consent_checkbox:
-            user_repository.create_user(target_id, task=task, data={"prolific_id": "test " + prolific_id, "log": []})
+            user_repository.create_user(target_id, task=task, data={"prolific_id": prolific_id, "log": []})
             user = user_repository.get_user(target_id)
         else:
             return

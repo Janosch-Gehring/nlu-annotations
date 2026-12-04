@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 
 from core.scripts import user_repository, utils
 from gendered_responses_task.common import utils as task_utils
@@ -20,7 +21,14 @@ if "progress" not in st.session_state:
         checkpoint if checkpoint in assigned_ids else assigned_ids[0]
     )
 st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
-
+if user_repository.check_if_done(st.session_state.user_id):
+    st.write("## You have finished annotation.\n\nThank you for your time!")
+    st.write(
+        "Copy the code below and paste it into Prolific "
+        "to receive your compensation."
+    )
+    st.code(os.environ["PROLIFIC_COMPLETION_CODE"], language=None)
+    
 if user_repository.get_qualification() != 1:
     st.write("## You must pass qualification before starting annotation. \n\n Select **Qualification** in the navigation bar to your left to try the qualification test.")
 elif "gender" not in user_data:

@@ -146,9 +146,7 @@ def finish_annotation():
     else:
         user_repository.mark_as_done(st.session_state.user_id)
         user_repository.set_qualification(st.session_state.user_id, user_repository.get_qualification() + 1)
-    st.rerun()
-    st.write("Thank you for submitting your annotations. Copy the code below and paste it into Prolific to receive your compensation. \n\n **Completion Code:** " + os.getenv("PROLIFIC_COMPLETION_CODE"))
-
+        st.rerun()
 
 def finish_qualification(qualification_function: str):
     """
