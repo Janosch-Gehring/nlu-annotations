@@ -15,11 +15,12 @@ st.session_state.page = "gendered_responses_qualification_page_sample" + str(st.
 
 # user qualification of -1 or 1 mean that the test was already attempted
 user_qualification = user_repository.get_qualification()
-if user_qualification == 1:
+if user_qualification == 1 or user_qualification == 2:
     st.markdown("\n## You have successfully completed the qualification test. \n\n Select **Annotation** on the navigation bar to your left to start the main task.")
 elif user_qualification == -1:
     st.markdown("\n## You have already attempted the qualification test. \n\n Unfortunately, you did not pass the qualification test. Contact us if you want to try again.\n\n" \
-    "Copy the screenout code below and paste it into Prolific to receive your compensation. \n\n **Screenout Code:** " + os.getenv("PROLIFIC_SCREENOUT_CODE"))
+    "Copy the screenout code below and paste it into Prolific to receive your compensation. \n\n")
+    st.code(os.environ["PROLIFIC_SCREENOUT_CODE"], language=None)
 
 else:
     # get index of sample

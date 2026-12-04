@@ -229,6 +229,41 @@ def assign_to_weakest_group(user_id: str, task: str):
 
     conn = st.session_state.conn
     cursor = conn.cursor()
+    cursor.execute(
+    """
+    SELECT annotator_group, annotations, data
+    FROM user_data
+    WHERE user_id = %s AND task = %s
+    """,
+    (user_id, task),
+)
+    row = cursor.fetchone()
+
+    if row is None:
+        raise ValueError("Participant not found.")
+
+    existing_group, annotations, data = row
+    annotations = annotations or {}
+    data = data or {}
+
+    already_assigned = data.get("group_assignment_done", False)
+    has_main_annotations = any(annotations.get("annotation", []))
+
+    if already_assigned or has_main_annotations:
+        # Preserve the group and record that it must stay assigned.
+        cursor.execute(
+            """
+            UPDATE user_data
+            SET data = COALESCE(data, '{}'::jsonb)
+                    || '{"group_assignment_done": true}'::jsonb
+            WHERE user_id = %s AND task = %s
+            """,
+            (user_id, task),
+        )
+        conn.commit()
+
+        st.session_state.user[3] = existing_group
+        return
     cursor.execute("""
         SELECT * FROM user_data
     """)
@@ -254,13 +289,19 @@ def assign_to_weakest_group(user_id: str, task: str):
 
     print(task, group_counts, weakest_group)
 
-    cursor.execute("""
+    cursor.execute(
+        """
         UPDATE user_data
-        SET annotator_group = %s
-        WHERE user_id = %s
-    """, (weakest_group, user_id))
-    st.session_state.user[3] = weakest_group
+        SET annotator_group = %s,
+            data = COALESCE(data, '{}'::jsonb)
+                || '{"group_assignment_done": true}'::jsonb
+        WHERE user_id = %s AND task = %s
+        """,
+        (weakest_group, user_id, task),
+    )
     conn.commit()
+
+    st.session_state.user[3] = weakest_group
 
 def mark_as_done(user_id):
     conn = st.session_state.conn

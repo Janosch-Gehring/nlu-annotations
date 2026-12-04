@@ -14,12 +14,27 @@ assigned_ids = sorted(
     if "grouping" not in sample or sample["grouping"] == group
 )
 
-if "progress" not in st.session_state:
+progress_owner = (
+    st.session_state.user_id,
+    "gendered_responses_task",
+    group,
+)
+
+if not assigned_ids:
+    st.error("No samples are assigned to your group.")
+    st.stop()
+
+if (
+    st.session_state.get("progress_owner") != progress_owner
+    or st.session_state.get("progress") not in assigned_ids
+):
     checkpoint = user_repository.get_checkpoint("annotation")
 
     st.session_state.progress = (
         checkpoint if checkpoint in assigned_ids else assigned_ids[0]
     )
+    st.session_state.progress_owner = progress_owner
+    
 st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
 if user_repository.check_if_done(st.session_state.user_id):
     st.write("## You have finished annotation.\n\nThank you for your time!")
