@@ -21,7 +21,7 @@ TASK_INFO = {
         "annotation_filepath": "gendered_responses_task/resources/samples.json",
         "qualification_filepath": "gendered_responses_task/resources/qualification_samples.json",
         "number_of_annotator_groups": 22,
-        "group_assignment": "post-qualification"
+        "group_assignment": "post-qualification" if os.getenv("TEST", "false").strip().lower() != "true" else "pre-qualification"
     }
 }
 

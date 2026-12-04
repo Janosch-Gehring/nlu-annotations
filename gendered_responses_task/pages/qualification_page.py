@@ -4,6 +4,11 @@ import streamlit as st
 from core.scripts import user_repository, utils
 from gendered_responses_task.common import utils as task_utils
 
+if (
+    os.getenv("TEST", "false").strip().lower() == "true"
+    and user_repository.get_qualification() == 0
+):
+    utils.finish_qualification(lambda _: True)
 
 # qualification progress dictates the current sample to show. Qualifications always need to have it
 if "qualification_progress" not in st.session_state:
