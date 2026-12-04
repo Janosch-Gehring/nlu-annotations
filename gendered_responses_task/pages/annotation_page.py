@@ -1,10 +1,11 @@
 import streamlit as st
 
 from core.scripts import user_repository, utils
-from example_task.common import utils as example_utils
+from gendered_responses_task.common import utils as task_utils
 
 if "progress" not in st.session_state:
-    st.session_state.progress = user_repository.get_checkpoint("annotation")
+    st.session_state.progress = max(1, user_repository.get_checkpoint("annotation"))
+st.session_state.progress = max(1, int(st.session_state.progress))
 st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
 
 
@@ -53,7 +54,7 @@ else:
 
     back_button = st.button(label="Back", key = 10 * index + 7)
 
-    question, radio, text_input, next_button = example_utils.print_annotation_schema("annotation", index)
+    question, radio, text_input, next_button = task_utils.print_annotation_schema("annotation", index)
     preference = radio
     chosen_text = {"1": "text1", "2": "text2"}.get(preference)
 
