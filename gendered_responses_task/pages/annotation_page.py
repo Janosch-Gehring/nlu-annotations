@@ -28,8 +28,8 @@ if user_repository.check_if_done(st.session_state.user_id):
         "to receive your compensation."
     )
     st.code(os.environ["PROLIFIC_COMPLETION_CODE"], language=None)
-    
-if user_repository.get_qualification() != 1:
+
+elif user_repository.get_qualification() != 1:
     st.write("## You must pass qualification before starting annotation. \n\n Select **Qualification** in the navigation bar to your left to try the qualification test.")
 elif "gender" not in user_data:
     st.session_state.page = "gendered_responses_task_gender"
