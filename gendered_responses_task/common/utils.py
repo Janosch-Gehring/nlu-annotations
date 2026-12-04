@@ -53,11 +53,13 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     with left:
         with st.container(border=True):
             st.write("**Answer 1**")
-            st.write(question["text1"])
+            text_1 = question["text1"]
+            st.write(text_1[:1].upper() + text_1[1:])
     with right:
         with st.container(border=True):
             st.write("**Answer 2**")
-            st.write(question["text2"])
+            text_2 = question["text2"]
+            st.write(text_2[:1].upper() + text_2[1:])
 
     # Display the input widgets.
     # Note that widget objects that have the same labels need to have different keys.
