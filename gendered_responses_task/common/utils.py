@@ -136,7 +136,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         if st.button(
             "I want to skip this sample",
             key=f"prefer_{subtask}_{index}_skip",
-            type="primary" if st.session_state[preference_key] == "Skip" else "secondary",
+            type="primary" if st.session_state[preference_key] == "Skip" else "secondary"
         ):
             st.session_state[preference_key] = "Skip"
             st.rerun()
