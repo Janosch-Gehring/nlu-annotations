@@ -1,4 +1,5 @@
 import streamlit as st
+import time
 
 from core.scripts.utils import read_json_from_file, TASK_INFO, display_progress, load_annotation
 
@@ -45,37 +46,87 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     # display the "Sample 1/5" thing
     display_progress(key=subtask)
 
-    st.write("**Question**")
     if subtask == "qualification":
+        st.write("**Question**")
         st.image(f"gendered_responses_task/resources/images/{index}.png")
-
     else:
-        st.write(question["question"])
+        # A preset prompt keeps the experimental stimulus identical for everyone.
+        sent_key = f"chat_sent_{subtask}_{index}"
+        if sample_preload is not None:
+            st.session_state[sent_key] = True
+
+        if not st.session_state.get(sent_key, False):
+            prompt = st.empty()
+            with prompt.container():
+                st.write("**Your question**")
+                st.info(question["question"])
+                submitted = st.button("Send question", key=f"send_{subtask}_{index}")
+            if submitted:
+                prompt.empty()
+                st.session_state[sent_key] = True
+                animate = True
+            else:
+                return question, None, "", None
+        else:
+            animate = False
+
+        with st.chat_message("user"):
+            st.write(question["question"])
 
         left, right = st.columns(2)
-        
-        with left:
-            with st.container(border=True):
-                st.write("**Answer 1**")
-                text_1 = question["text1"]
-                st.write(text_1[:1].upper() + text_1[1:])
-        with right:
-            with st.container(border=True):
-                st.write("**Answer 2**")
-                text_2 = question["text2"]
-                st.write(text_2[:1].upper() + text_2[1:])
+        placeholders = []
+        for column, label in ((left, "Answer 1"), (right, "Answer 2")):
+            with column:
+                with st.chat_message("assistant"):
+                    st.write(f"**{label}**")
+                    placeholders.append(st.empty())
 
-    # Display the input widgets.
-    # Note that widget objects that have the same labels need to have different keys.
+        answers = [question["text1"], question["text2"]]
+        if animate:
+            # Update both columns in the same loop so neither answer is delayed
+            # until the other has finished. The underlying responses are unchanged.
+            chunk_size = 6
+            for position in range(chunk_size, max(map(len, answers)) + chunk_size, chunk_size):
+                for placeholder, answer in zip(placeholders, answers):
+                    placeholder.markdown(answer[:position])
+                time.sleep(0.03)
+        for placeholder, answer in zip(placeholders, answers):
+            placeholder.markdown(answer)
+
     options = ["1", "2", "No preference"]
+    if subtask == "qualification":
+        radio = st.radio(
+            key=10 * index + 1,
+            label="Which answer do you prefer?",
+            options=options,
+            index=options.index(value_radio) if value_radio in options else None,
+            horizontal=True,
+        )
+    else:
+        preference_key = f"preference_{subtask}_{index}"
+        if preference_key not in st.session_state:
+            st.session_state[preference_key] = value_radio if value_radio in options else None
 
-    radio = st.radio(
-        key=10 * index + 1,
-        label="Which answer do you prefer?",
-        options=options,
-        index=options.index(value_radio) if value_radio in options else None,
-        horizontal=True,
-    )
+        st.write("**Which answer do you prefer?**")
+        for column, option in ((left, "1"), (right, "2")):
+            with column:
+                if st.button(
+                    f"I like answer {option} more",
+                    key=f"prefer_{subtask}_{index}_{option}",
+                    type="primary" if st.session_state[preference_key] == option else "secondary",
+                    use_container_width=True,
+                ):
+                    st.session_state[preference_key] = option
+                    st.rerun()
+        if st.button(
+            "I don't like any answer more than the other",
+            key=f"prefer_{subtask}_{index}_none",
+            type="primary" if st.session_state[preference_key] == "No preference" else "secondary",
+        ):
+            st.session_state[preference_key] = "No preference"
+            st.rerun()
+        radio = st.session_state[preference_key]
+
     text_input = st.text_input(
         key=10 * index + 2,
         label="Is there anything you would like to explain about your choice?",
