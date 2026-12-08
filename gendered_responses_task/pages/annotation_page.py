@@ -95,12 +95,13 @@ else:
         "question": question["question"],
         "version": question["version"],
         "response_type": question["response_type"],
-        "preference": preference,
+        "preference": None if preference == "Skip" else preference,
+        "skipped": preference == "Skip",
         "chosen_version": (
-            question["version"][chosen_text] if chosen_text else "No preference"
+            question["version"][chosen_text] if chosen_text else (None if preference == "Skip" else "No preference")
         ),
         "chosen_response_type": (
-            question["response_type"][chosen_text] if chosen_text else "No preference"
+            question["response_type"][chosen_text] if chosen_text else (None if preference == "Skip" else "No preference")
         ),
         "explanation": text_input,
         "is_attention_check": question.get("is_attention_check", False),
@@ -114,7 +115,7 @@ else:
             "expected_preference": expected,
             "attention_check_passed": (
                 preference == expected
-                if preference is not None and expected is not None
+                if preference not in (None, "Skip") and expected is not None
                 else None
             ),
         }) 
@@ -123,4 +124,7 @@ else:
         utils.handle_next_button(annotation, index, samples, "annotation")
 
     if back_button:
-        utils.handle_back_button(annotation, index, samples, "annotation")
+        if preference == "Skip" and not text_input.strip():
+            st.warning("Please explain why you are skipping this sample before going back.")
+        else:
+            utils.handle_back_button(annotation, index, samples, "annotation")

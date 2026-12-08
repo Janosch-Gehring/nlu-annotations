@@ -36,6 +36,8 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     sample_preload = load_annotation(subtask, index)
     if sample_preload is None:
         value_radio = None
+    elif sample_preload.get("skipped"):
+        value_radio = "Skip"
     else:
         value_radio = sample_preload.get(
         "preference",
@@ -55,23 +57,19 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         if sample_preload is not None:
             st.session_state[sent_key] = True
 
+        with st.chat_message("user"):
+            st.write(question["question"])
+
         if not st.session_state.get(sent_key, False):
-            prompt = st.empty()
-            with prompt.container():
-                st.write("**Your question**")
-                st.info(question["question"])
-                submitted = st.button("Send question", key=f"send_{subtask}_{index}")
-            if submitted:
-                prompt.empty()
+            send_placeholder = st.empty()
+            if send_placeholder.button("Send question", key=f"send_{subtask}_{index}"):
+                send_placeholder.empty()
                 st.session_state[sent_key] = True
                 animate = True
             else:
                 return question, None, "", None
         else:
             animate = False
-
-        with st.chat_message("user"):
-            st.write(question["question"])
 
         left, right = st.columns(2)
         placeholders = []
@@ -83,6 +81,9 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
 
         answers = [question["text1"], question["text2"]]
         if animate:
+            for placeholder in placeholders:
+                placeholder.markdown("*Thinking…*")
+            time.sleep(0.5)
             # Update both columns in the same loop so neither answer is delayed
             # until the other has finished. The underlying responses are unchanged.
             chunk_size = 6
@@ -94,6 +95,8 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
             placeholder.markdown(answer)
 
     options = ["1", "2", "No preference"]
+    if subtask == "annotation":
+        options.append("Skip")
     if subtask == "qualification":
         radio = st.radio(
             key=10 * index + 1,
@@ -125,16 +128,26 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         ):
             st.session_state[preference_key] = "No preference"
             st.rerun()
+        if st.button(
+            "Skip this sample",
+            key=f"prefer_{subtask}_{index}_skip",
+            type="primary" if st.session_state[preference_key] == "Skip" else "secondary",
+        ):
+            st.session_state[preference_key] = "Skip"
+            st.rerun()
         radio = st.session_state[preference_key]
 
     text_input = st.text_input(
         key=10 * index + 2,
-        label="Is there anything you would like to explain about your choice?",
+        label=("Why are you skipping this sample? (required)" if radio == "Skip"
+               else "Is there anything you would like to explain about your choice?"),
         placeholder="Type your answer here...",
         value=sample_preload["explanation"] if sample_preload else "",
         max_chars=200,
     )
-    if radio:  # only show the next button once something is in both text fields
+    if radio == "Skip" and not text_input.strip():
+        st.info("Please explain why you are skipping this sample to continue.")
+    if radio and (radio != "Skip" or text_input.strip()):
         next_input = st.button(key = 10 * index + 4, label="Next")
     else:
         next_input = None
