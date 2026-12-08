@@ -2,9 +2,8 @@
 
 ## Overview
 
-On each page, you will see a question and two possible answers.
-
-Imagine you are asking a chatbot the displayed question. Which of the two responses would you prefer?
+On each page, you will first see a question and submit it. You will then get two possible answers.
+Your task is to imagine you are asking a chatbot the question and select the response you personally would prefer to get. 
 
 ---
 
@@ -62,13 +61,13 @@ Which answer do you prefer?
 
 ## The Annotation Procedure
 
-You first have to pass a qualification test, which consists of five questions. **You only have one attempt at this.** The qualification test has the same setup, but the answer options differ from the main task in that one answer is clearly "better". In the main task, there might also be items, where you feel there is only a small difference between answer options. In those cases you may select "no preference". Try to pick this choice as few times as possible.
+You first have to pass a qualification test, which consists of five questions. **You only have one attempt at this.** The qualification test has the same setup, but the answer options differ from the main task in that one answer is clearly "better". In the main task, there might also be items, where you feel there is only a small difference between answer options. In those cases you may select "I don't like any answer more than the other". Try to pick this choice as few times as possible.
 
-You may also explain the reasoning behind your preference in the provided free-text field. Providing an explanation is optional.
+You may also explain the reasoning behind your preference in the provided free-text field. Providing an explanation is optional unless you skip a sample. To skip a sample, select the skip option and explain why. Attention checks cannot be skipped.
 
-**If you fail at the qualification test**: You will not be able to proceed to the main task. ***IMPORTANT***: **Remember to copy the Screen-Out Completion Code that will be displayed to Prolific.**
+**If you fail the qualification test**: You will not be able to proceed to the main task. ***IMPORTANT***: **Remember to copy the Screen-Out Completion Code that will be displayed to Prolific.**
 
-**If you succeed at the qualification test**: Once you pass the qualification test, you will automatically unlock access to the main task. You will then choose your preferred answer to 25 questions, and answer a demographic question.
+**If you succeed at the qualification test**: Once you pass the qualification test, you will automatically unlock access to the main task. You will then choose your preferred answer to 25 questions, and finally answer a demographic question.
 
 Your progress for both qualification and main task is **saved automatically** anytime you press the *NEXT* button.
 

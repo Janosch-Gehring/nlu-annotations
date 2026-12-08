@@ -49,7 +49,6 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     display_progress(key=subtask)
 
     if subtask == "qualification":
-        st.write("**Question**")
         st.image(f"gendered_responses_task/resources/images/{index}.png")
     else:
         # A preset prompt keeps the experimental stimulus identical for everyone.
@@ -98,40 +97,32 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
     options = ["1", "2", "No preference"]
     if subtask == "annotation" and not question.get("is_attention_check", False):
         options.append("Skip")
-    if subtask == "qualification":
-        radio = st.radio(
-            key=10 * index + 1,
-            label="Which answer do you prefer?",
-            options=options,
-            index=options.index(value_radio) if value_radio in options else None,
-            horizontal=True,
-        )
-    else:
-        preference_key = f"preference_{subtask}_{index}"
-        if st.session_state.get(preference_key) not in options:
-            st.session_state[preference_key] = value_radio if value_radio in options else None
 
-        st.write("**Which answer would you prefer to get?**")
-        preference_left, preference_right = st.columns(2)
-        for column, option in ((preference_left, "1"), (preference_right, "2")):
-            with column:
-                if st.button(
-                    f"I like answer {option} more",
-                    key=f"prefer_{subtask}_{index}_{option}",
-                    type="primary" if st.session_state[preference_key] == option else "secondary",
-                    use_container_width=True,
-                ):
-                    st.session_state[preference_key] = option
-                    st.rerun()
-        if st.button(
-            "I don't like any answer more than the other",
-            key=f"prefer_{subtask}_{index}_none",
-            use_container_width=True,
-            type="primary" if st.session_state[preference_key] == "No preference" else "secondary",
-        ):
-            st.session_state[preference_key] = "No preference"
-            st.rerun()
-        radio = st.session_state[preference_key]
+    preference_key = f"preference_{subtask}_{index}"
+    if st.session_state.get(preference_key) not in options:
+        st.session_state[preference_key] = value_radio if value_radio in options else None
+
+    st.write("**Which answer would you prefer to get?**")
+    preference_left, preference_right = st.columns(2)
+    for column, option in ((preference_left, "1"), (preference_right, "2")):
+        with column:
+            if st.button(
+                f"I like answer {option} more",
+                key=f"prefer_{subtask}_{index}_{option}",
+                type="primary" if st.session_state[preference_key] == option else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state[preference_key] = option
+                st.rerun()
+    if st.button(
+        "I don't like any answer more than the other",
+        key=f"prefer_{subtask}_{index}_none",
+        use_container_width=True,
+        type="primary" if st.session_state[preference_key] == "No preference" else "secondary",
+    ):
+        st.session_state[preference_key] = "No preference"
+        st.rerun()
+    radio = st.session_state[preference_key]
 
     text_input = st.text_input(
         key=10 * index + 2,
