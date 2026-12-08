@@ -81,6 +81,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         label="Is there anything you would like to explain about your choice?",
         placeholder="Type your answer here...",
         value=sample_preload["explanation"] if sample_preload else "",
+        max_chars=200,
     )
     if radio:  # only show the next button once something is in both text fields
         next_input = st.button(key = 10 * index + 4, label="Next")
