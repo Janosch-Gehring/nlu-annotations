@@ -57,6 +57,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         if sample_preload is not None:
             st.session_state[sent_key] = True
 
+        st.write("**Imagine you ask a chatbot the following question:**")
         with st.chat_message("user"):
             st.write(question["question"])
 
@@ -95,7 +96,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
             placeholder.markdown(answer)
 
     options = ["1", "2", "No preference"]
-    if subtask == "annotation":
+    if subtask == "annotation" and not question.get("is_attention_check", False):
         options.append("Skip")
     if subtask == "qualification":
         radio = st.radio(
@@ -107,11 +108,12 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         )
     else:
         preference_key = f"preference_{subtask}_{index}"
-        if preference_key not in st.session_state:
+        if st.session_state.get(preference_key) not in options:
             st.session_state[preference_key] = value_radio if value_radio in options else None
 
-        st.write("**Which answer do you prefer?**")
-        for column, option in ((left, "1"), (right, "2")):
+        st.write("**Which answer would you prefer to get?**")
+        preference_left, preference_right = st.columns(2)
+        for column, option in ((preference_left, "1"), (preference_right, "2")):
             with column:
                 if st.button(
                     f"I like answer {option} more",
@@ -124,16 +126,10 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         if st.button(
             "I don't like any answer more than the other",
             key=f"prefer_{subtask}_{index}_none",
+            use_container_width=True,
             type="primary" if st.session_state[preference_key] == "No preference" else "secondary",
         ):
             st.session_state[preference_key] = "No preference"
-            st.rerun()
-        if st.button(
-            "Skip this sample",
-            key=f"prefer_{subtask}_{index}_skip",
-            type="primary" if st.session_state[preference_key] == "Skip" else "secondary",
-        ):
-            st.session_state[preference_key] = "Skip"
             st.rerun()
         radio = st.session_state[preference_key]
 
@@ -145,6 +141,14 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         value=sample_preload["explanation"] if sample_preload else "",
         max_chars=200,
     )
+    if subtask == "annotation" and not question.get("is_attention_check", False):
+        if st.button(
+            "I want to skip this sample",
+            key=f"prefer_{subtask}_{index}_skip",
+            type="primary" if st.session_state[preference_key] == "Skip" else "secondary",
+        ):
+            st.session_state[preference_key] = "Skip"
+            st.rerun()
     if radio == "Skip" and not text_input.strip():
         st.info("Please explain why you are skipping this sample to continue.")
     if radio and (radio != "Skip" or text_input.strip()):

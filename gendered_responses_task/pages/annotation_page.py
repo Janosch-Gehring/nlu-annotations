@@ -36,6 +36,11 @@ if (
     st.session_state.progress_owner = progress_owner
     
 st.session_state.page = "gendered_responses_task_annotation_page_sample" + str(st.session_state.progress)
+annotations = (st.session_state.user[5] or {}).get("annotation", [])
+all_samples_complete = all(
+    sample_id <= len(annotations) and bool(annotations[sample_id - 1])
+    for sample_id in assigned_ids
+)
 if user_repository.check_if_done(st.session_state.user_id):
     st.write("## You have finished annotation.\n\nThank you for your time!")
     st.write(
@@ -46,10 +51,10 @@ if user_repository.check_if_done(st.session_state.user_id):
 
 elif user_repository.get_qualification() != 1:
     st.write("## You must pass qualification before starting annotation. \n\n Select **Qualification** in the navigation bar to your left to try the qualification test.")
-elif "gender" not in user_data:
+elif all_samples_complete and "gender" not in user_data:
     st.session_state.page = "gendered_responses_task_gender"
 
-    st.title("Please answer the following question before starting annotation.")
+    st.title("Please answer the following question to complete annotation.")
 
     gender_options = {
         "Woman": "woman",
@@ -78,8 +83,8 @@ elif "gender" not in user_data:
             else:
                 st.rerun()
 
-elif user_repository.check_if_done(st.session_state.user_id):
-    st.write("## You have finished annotation. \n\nThank you for your time!")
+elif all_samples_complete:
+    utils.finish_annotation()
 else:
 
     index = int(st.session_state.progress)
@@ -95,13 +100,13 @@ else:
         "question": question["question"],
         "version": question["version"],
         "response_type": question["response_type"],
-        "preference": None if preference == "Skip" else preference,
+        "preference": "skipped" if preference == "Skip" else preference,
         "skipped": preference == "Skip",
         "chosen_version": (
-            question["version"][chosen_text] if chosen_text else (None if preference == "Skip" else "No preference")
+            question["version"][chosen_text] if chosen_text else ("skipped" if preference == "Skip" else "No preference")
         ),
         "chosen_response_type": (
-            question["response_type"][chosen_text] if chosen_text else (None if preference == "Skip" else "No preference")
+            question["response_type"][chosen_text] if chosen_text else ("skipped" if preference == "Skip" else "No preference")
         ),
         "explanation": text_input,
         "is_attention_check": question.get("is_attention_check", False),
@@ -121,7 +126,11 @@ else:
         }) 
 
     if next_button:
-        utils.handle_next_button(annotation, index, samples, "annotation")
+        if index == assigned_ids[-1]:
+            user_repository.save_one_annotation(st.session_state.user_id, "annotation", index, annotation)
+            st.rerun()
+        else:
+            utils.handle_next_button(annotation, index, samples, "annotation")
 
     if back_button:
         if preference == "Skip" and not text_input.strip():

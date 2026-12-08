@@ -68,7 +68,7 @@ You may also explain the reasoning behind your preference in the provided free-t
 
 **If you fail at the qualification test**: You will not be able to proceed to the main task. ***IMPORTANT***: **Remember to copy the Screen-Out Completion Code that will be displayed to Prolific.**
 
-**If you succeed at the qualification test**: Once you pass the qualification test, we will ask a demographic question regarding your gender identity. This is the only demographic information we will collect. After answering, you will automatically unlock access to the main task. You will then choose your preferred answer to 36 questions.
+**If you succeed at the qualification test**: Once you pass the qualification test, you will automatically unlock access to the main task. You will then choose your preferred answer to 25 questions, and answer a demographic question.
 
 Your progress for both qualification and main task is **saved automatically** anytime you press the *NEXT* button.
 
